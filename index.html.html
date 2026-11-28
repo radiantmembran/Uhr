@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Obituary">
+<title>Obituary Uhr</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Nosifer&display=swap">
+<style>
+:root{--bg:#000;--bone:#dfe6f2;--blood:#c21d1d;--fg:#dfe6f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color-scheme:dark;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+svg{display:block;width:100%;height:100%;touch-action:none}
+#zoom{width:150px;vertical-align:middle;accent-color:#c21d1d}
+#hint{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font:15px Georgia,serif;color:var(--fg);text-shadow:0 1px 3px #000;transition:opacity .6s}
+#hint.off{opacity:0}
+.goth{font-family:"UnifrakturCook","Old English Text MT","Georgia",serif;font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;transition:opacity .6s}
+#bar.off{opacity:0;pointer-events:none}
+#bar button,#bar label{font:15px/1 Georgia,serif;color:var(--fg);background:#0c1424;border:1px solid #34507e;border-radius:22px;padding:11px 18px;cursor:pointer}
+#bar button:focus-visible,#bar label:focus-within{outline:2px solid var(--bone);outline-offset:2px}
+#pick{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+</head>
+<body>
+<svg id="w" viewBox="-12 -12 1024 1024" preserveAspectRatio="xMidYMid meet" aria-label="Analoguhr im Stil von Obituary, Cause of Death">
+<defs>
+<radialGradient id="rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5a5348"/><stop offset=".6" stop-color="#241f19"/><stop offset="1" stop-color="#0b0907"/></radialGradient>
+<radialGradient id="bg" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#6f8fc4"/><stop offset=".4" stop-color="#2c4a80"/><stop offset=".8" stop-color="#0e1a36"/><stop offset="1" stop-color="#03060e"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.28"/></filter>
+<filter id="blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .08  0 0 0 0 .05  0 0 0 1.6 -.72"/></filter>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="4" dy="7" stdDeviation="5" flood-color="#000" flood-opacity=".75"/></filter>
+<clipPath id="face"><circle cx="500" cy="500" r="456"/></clipPath>
+<path id="arcb" d="M 214 500 A 286 286 0 0 0 786 500"/>
+</defs>
+<circle cx="500" cy="500" r="490" fill="url(#rim)"/>
+<circle cx="500" cy="500" r="466" fill="#0a0806" stroke="#6b6253" stroke-width="3"/>
+<g clip-path="url(#face)">
+<rect x="40" y="40" width="920" height="920" fill="url(#bg)"/>
+<rect x="40" y="40" width="920" height="920" filter="url(#blot)" opacity=".75"/>
+<g id="cracks" stroke="#000" fill="none" stroke-width="2.5" opacity=".55" stroke-linecap="round">
+<path d="M500 60 L486 150 L512 230 L480 330"/><path d="M60 520 L160 505 L240 540 L330 515"/><path d="M940 470 L850 490 L780 460"/><path d="M520 940 L535 850 L505 770"/><path d="M200 200 L260 270 L250 340"/><path d="M800 800 L740 730 L760 670"/>
+</g>
+<image id="cover" x="40" y="40" width="920" height="920" preserveAspectRatio="none" display="none"/>
+<rect x="40" y="40" width="920" height="920" filter="url(#grain)" opacity=".55"/>
+<rect id="dim" x="40" y="40" width="920" height="920" fill="#000" opacity=".16"/>
+<rect x="40" y="40" width="920" height="920" fill="url(#vig)"/>
+</g>
+<g id="ticks"></g>
+<g id="txt" fill="var(--bone)" stroke="#000" stroke-width="3" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">
+<g id="title"><text x="500" y="345" class="goth" font-size="66" fill="#c21d1d">Obituary</text>
+<text class="goth" font-size="42" letter-spacing="2" fill="#c21d1d"><textPath href="#arcb" startOffset="50%">Cause of Death</textPath></text></g>
+</g>
+<g id="nums" font-family="'Nosifer','Impact',sans-serif" font-size="74" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">
+<g fill="#000" stroke="#000" stroke-width="16" opacity=".55"><text x="500" y="214">12</text><text x="822" y="530">3</text><text x="500" y="860" font-size="60">666</text><text x="178" y="530">9</text></g>
+<g fill="#b3121a" stroke="#e8edf5" stroke-width="5"><text x="500" y="214">12</text><text x="822" y="530">3</text><text x="500" y="860" font-size="60">666</text><text x="178" y="530">9</text></g>
+<g fill="#b3121a"><text x="500" y="214">12</text><text x="822" y="530">3</text><text x="500" y="860" font-size="60">666</text><text x="178" y="530">9</text></g>
+</g>
+<g id="hh" filter="url(#sh)"></g>
+<g id="mh" filter="url(#sh)"></g>
+<g id="sh2" filter="url(#sh)"></g>
+<circle cx="500" cy="500" r="17" fill="#2a251d" stroke="#8d8372" stroke-width="4"/>
+<circle cx="500" cy="500" r="6" fill="var(--blood)"/>
+</svg>
+<div id="bar">
+<label for="pick">Cover wählen<input id="pick" type="file" accept="image/*"></label>
+<label id="zl" hidden>Zoom <input id="zoom" type="range" min="1" max="5" step="0.01" value="1"></label>
+<button id="reset" type="button" hidden>Zurücksetzen</button>
+</div>
+<div id="hint" class="off">Bild mit dem Finger verschieben, Zoom unten einstellen</div>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",C=500;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+// Skala: Speerspitzen als Stundenmarken, feine Striche für Minuten
+var tk=document.getElementById("ticks");
+for(var i=0;i<60;i++){var g=el("g",{transform:"rotate("+i*6+" 500 500)"},tk);
+ if(i%5===0){if(i%15!==0){el("polygon",{points:"500,56 486,116 500,102 514,116",fill:"#e8edf5",stroke:"#000","stroke-width":5,"paint-order":"stroke","stroke-linejoin":"miter"},g);el("line",{x1:C,y1:66,x2:C,y2:104,stroke:"#c21d1d","stroke-width":3},g)}}
+ else{el("line",{x1:C,y1:56,x2:C,y2:72,stroke:"#000","stroke-width":6},g);el("line",{x1:C,y1:57,x2:C,y2:71,stroke:"#e8edf5","stroke-width":2.5},g)}}
+// Zeiger: geschliffene Lanzenform aus geschwärztem Stahl mit Leuchteinlage
+function hand(g,tip,w,tail){
+ var Ln=C-tip,wy=C-Ln*0.2;
+ el("polygon",{points:C+","+tip+" "+(C+w)+","+wy+" "+(C+w*0.5)+","+(C+tail)+" "+(C-w*0.5)+","+(C+tail)+" "+(C-w)+","+wy,fill:"#14161c",stroke:"#e8edf5","stroke-width":3,"stroke-linejoin":"miter"},g);
+ el("polygon",{points:C+","+(tip+Ln*0.1)+" "+(C+w*0.48)+","+wy+" "+(C+w*0.26)+","+(C-Ln*0.06)+" "+(C-w*0.26)+","+(C-Ln*0.06)+" "+(C-w*0.48)+","+wy,fill:"#dbe3f0"},g);
+ el("line",{x1:C,y1:tip+Ln*0.1,x2:C,y2:C-Ln*0.06,stroke:"#8e9bb0","stroke-width":1.5},g);
+}
+var hh=document.getElementById("hh"),mh=document.getElementById("mh"),sh=document.getElementById("sh2");
+hand(hh,250,24,42);
+hand(mh,104,17,54);
+el("line",{x1:C,y1:C+118,x2:C,y2:96,stroke:"#000","stroke-width":6,"stroke-linecap":"round"},sh);
+el("line",{x1:C,y1:C+118,x2:C,y2:96,stroke:"#c21d1d","stroke-width":3,"stroke-linecap":"round"},sh);
+el("circle",{cx:C,cy:C+88,r:13,fill:"none",stroke:"#000","stroke-width":8},sh);
+el("circle",{cx:C,cy:C+88,r:13,fill:"none",stroke:"#c21d1d","stroke-width":4},sh);
+function rt(e,a){e.setAttribute("transform","rotate("+a+" 500 500)")}
+function frame(){var d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds()+ms/1000,m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+ rt(hh,h*30);rt(mh,m*6);rt(sh,s*6);requestAnimationFrame(frame)}
+frame();
+// Cover wählen, ausrichten und merken
+var img=document.getElementById("cover"),pick=document.getElementById("pick"),rs=document.getElementById("reset"),bar=document.getElementById("bar"),
+ zl=document.getElementById("zl"),zoom=document.getElementById("zoom"),title=document.getElementById("title"),dim=document.getElementById("dim"),hint=document.getElementById("hint"),svg=document.getElementById("w");
+var st=null;
+function place(){if(!st)return;var base=Math.max(920/st.w,920/st.h)*st.s,W=st.w*base,H=st.h*base;
+ img.setAttribute("x",500-W/2+st.x);img.setAttribute("y",500-H/2+st.y);img.setAttribute("width",W);img.setAttribute("height",H)}
+function save(){try{if(st)localStorage.setItem("obituary-cover2",JSON.stringify(st));else localStorage.removeItem("obituary-cover2")}catch(e){}}
+function apply(){if(st){img.setAttribute("href",st.u);img.setAttributeNS("http://www.w3.org/1999/xlink","href",st.u);img.removeAttribute("display");
+  title.setAttribute("display","none");dim.setAttribute("opacity",".08");rs.hidden=false;zl.hidden=false;zoom.value=st.s;place()}
+ else{img.setAttribute("display","none");title.removeAttribute("display");dim.setAttribute("opacity",".16");rs.hidden=true;zl.hidden=true}}
+try{var raw=localStorage.getItem("obituary-cover2");if(raw)st=JSON.parse(raw)}catch(e){}
+apply();
+pick.addEventListener("change",function(){var f=pick.files&&pick.files[0];if(!f)return;
+ var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  st={u:cv.toDataURL("image/jpeg",.88),w:cv.width,h:cv.height,s:1,x:0,y:0};apply();save();
+  hint.classList.remove("off");setTimeout(function(){hint.classList.add("off")},6000)};im.src=r.result};r.readAsDataURL(f);pick.value=""});
+zoom.addEventListener("input",function(){if(!st)return;st.s=parseFloat(zoom.value);place()});
+zoom.addEventListener("change",save);
+rs.addEventListener("click",function(){st=null;apply();save()});
+// Verschieben mit Finger oder Maus
+var drag=null;
+svg.addEventListener("pointerdown",function(e){if(!st)return;var r=svg.getBoundingClientRect();drag={px:e.clientX,py:e.clientY,x:st.x,y:st.y,k:1024/Math.min(r.width,r.height)};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",function(e){if(!drag)return;st.x=drag.x+(e.clientX-drag.px)*drag.k;st.y=drag.y+(e.clientY-drag.py)*drag.k;place()});
+["pointerup","pointercancel"].forEach(function(n){svg.addEventListener(n,function(){if(drag){drag=null;save()}})});
+// Leiste nach 5 s ausblenden, Tipp zeigt sie wieder
+var t;function show(){bar.classList.remove("off");clearTimeout(t);t=setTimeout(function(){bar.classList.add("off")},5000)}
+document.addEventListener("pointerdown",function(e){if(!bar.contains(e.target))show()});show();
+try{if(navigator.wakeLock){var wl=function(){navigator.wakeLock.request("screen").catch(function(){})};wl();document.addEventListener("visibilitychange",function(){if(!document.hidden)wl()})}}catch(e){}
+})();
+</script>
+</body>
+</html>
+
+</body></html>
