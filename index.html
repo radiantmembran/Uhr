@@ -15,14 +15,42 @@
 html,body{height:100%;margin:0;background:var(--bg);color-scheme:dark;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 svg{display:block;width:100%;height:100%;touch-action:none}
 #zoom{width:150px;vertical-align:middle;accent-color:#c21d1d}
-#hint{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font:15px Georgia,serif;color:var(--fg);text-shadow:0 1px 3px #000;transition:opacity .6s}
+#hint{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font:15px Georgia,serif;color:var(--fg);text-shadow:0 1px 3px #000;transition:opacity .6s}
 #hint.off{opacity:0}
 .goth{font-family:"UnifrakturCook","Old English Text MT","Georgia",serif;font-weight:700}
-#bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;transition:opacity .6s}
+#bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;transition:opacity .6s}
 #bar.off{opacity:0;pointer-events:none}
 #bar button,#bar label{font:15px/1 Georgia,serif;color:var(--fg);background:#0c1424;border:1px solid #34507e;border-radius:22px;padding:11px 18px;cursor:pointer}
 #bar button:focus-visible,#bar label:focus-within{outline:2px solid var(--bone);outline-offset:2px}
 #pick{position:absolute;opacity:0;width:1px;height:1px}
+/* Wecker und Nachtmodus */
+#pill{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;box-sizing:border-box;max-width:92vw;font:15px/1.25 Georgia,serif;color:var(--fg);background:#0c1424;border:1px solid #34507e;border-radius:22px;padding:9px 16px}
+@media (orientation:landscape){#pill{left:calc(12px + env(safe-area-inset-left,0px));transform:none;max-width:24vw}}
+#pill.warn{background:#7d1010;border-color:#e8edf5}
+#veil{position:fixed;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity .8s}
+.dark #veil{opacity:.8;pointer-events:auto}
+.dark #sh2{display:none}
+#panel{position:fixed;inset:0;z-index:4;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#05080f;color:var(--fg);font:17px/1.4 Georgia,serif}
+#panel .in{max-width:460px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+#panel header{display:flex;justify-content:space-between;align-items:center}
+#panel h2{margin:0;font-size:36px;color:#d92a2a}
+#panel button{font:16px/1.2 Georgia,serif;color:var(--fg);background:#0c1424;border:1px solid #34507e;border-radius:12px;padding:12px 10px;min-height:46px;cursor:pointer}
+#time{display:block;box-sizing:border-box;width:100%;margin:16px 0 6px;padding:10px;font:52px/1.2 Georgia,serif;text-align:center;color:var(--fg);background:#0c1424;border:1px solid #34507e;border-radius:14px;-webkit-appearance:none;appearance:none}
+#time::-webkit-date-and-time-value{text-align:center}
+#when{text-align:center;margin:0 0 10px;min-height:1.4em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #1d2c47}
+.row small,.note{display:block;font-size:14px;color:#a9b6cc}
+.row input{flex:none;width:28px;height:28px;margin:0;accent-color:#c21d1d}
+#panel h3{margin:14px 0 8px;font-size:17px}
+#tones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tones button[aria-pressed=true]{background:#7d1010;border-color:#e8edf5}
+#test{width:100%;margin-top:16px}
+.note{margin:14px 0 0}
+#ring{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(0,0,0,.84);color:var(--fg);font:18px/1.3 Georgia,serif;text-align:center}
+#ring b{font-size:92px;line-height:1;color:#d92a2a}
+#ring button{width:min(300px,80vw);font:24px/1 Georgia,serif;color:#fff;background:#0c1424;border:1px solid #34507e;border-radius:40px;padding:24px;cursor:pointer}
+#ring #stop{background:#a01616;border-color:#e8edf5}
+#pill:focus-visible,#panel :focus-visible,#ring button:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -66,12 +94,33 @@ svg{display:block;width:100%;height:100%;touch-action:none}
 <circle cx="500" cy="500" r="17" fill="#2a251d" stroke="#8d8372" stroke-width="4"/>
 <circle cx="500" cy="500" r="6" fill="var(--blood)"/>
 </svg>
+<button id="pill" type="button" hidden></button>
 <div id="bar">
+<button id="alarmBtn" type="button">Wecker</button>
+<button id="nightBtn" type="button" aria-pressed="false">Nacht</button>
 <label for="pick">Cover wählen<input id="pick" type="file" accept="image/*"></label>
 <label id="zl" hidden>Zoom <input id="zoom" type="range" min="1" max="5" step="0.01" value="1"></label>
 <button id="reset" type="button" hidden>Zurücksetzen</button>
 </div>
 <div id="hint" class="off">Bild mit dem Finger verschieben, Zoom unten einstellen</div>
+<div id="veil"></div>
+<div id="panel" role="dialog" aria-modal="true" aria-label="Wecker" hidden><div class="in">
+<header><h2 class="goth">Wecker</h2><button id="close" type="button">Fertig</button></header>
+<input id="time" type="time" aria-label="Weckzeit">
+<p id="when" aria-live="polite"></p>
+<label class="row">Wecker ein<input id="on" type="checkbox"></label>
+<label class="row">Jeden Tag wiederholen<input id="daily" type="checkbox"></label>
+<h3>Ton (antippen zum Anhören)</h3>
+<div id="tones"></div>
+<label class="row" style="margin-top:14px"><span>Bei ausgeschaltetem Bildschirm versuchen<small>Experiment, nicht verlässlich. Hält andere Musik an und braucht mehr Akku.</small></span><input id="bgOn" type="checkbox"></label>
+<button id="test" type="button">Probealarm in 1 Minute</button>
+<p class="note"><strong>Der Wecker läutet nur, solange diese Uhr geöffnet ist.</strong> Lass sie am Ladekabel offen liegen und stell die Lautstärke hoch. Geht der Bildschirm von selbst aus: Einstellungen › Anzeige &amp; Helligkeit › Automatische Sperre › Nie. Wenn du pünktlich aufstehen musst, stell zusätzlich den Apple-Wecker.</p>
+</div></div>
+<div id="ring" role="alertdialog" aria-label="Wecker läutet" hidden>
+<b id="ringTime"></b><span id="ringMsg"></span>
+<button id="stop" type="button">Aus</button>
+<button id="snooze" type="button">9 Min. schlummern</button>
+</div>
 <script>
 (function(){
 var NS="http://www.w3.org/2000/svg",C=500;
@@ -97,7 +146,9 @@ el("circle",{cx:C,cy:C+88,r:13,fill:"none",stroke:"#000","stroke-width":8},sh);
 el("circle",{cx:C,cy:C+88,r:13,fill:"none",stroke:"#c21d1d","stroke-width":4},sh);
 function rt(e,a){e.setAttribute("transform","rotate("+a+" 500 500)")}
 function frame(){var d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds()+ms/1000,m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
- rt(hh,h*30);rt(mh,m*6);rt(sh,s*6);requestAnimationFrame(frame)}
+ rt(hh,h*30);rt(mh,m*6);rt(sh,s*6);
+ // Nachts genügt ein Bild pro Sekunde, das schont Akku und Gerät
+ if(document.body.classList.contains("dark"))setTimeout(frame,1000);else requestAnimationFrame(frame)}
 frame();
 // Cover wählen, ausrichten und merken
 var img=document.getElementById("cover"),pick=document.getElementById("pick"),rs=document.getElementById("reset"),bar=document.getElementById("bar"),
@@ -125,10 +176,121 @@ var drag=null;
 svg.addEventListener("pointerdown",function(e){if(!st)return;var r=svg.getBoundingClientRect();drag={px:e.clientX,py:e.clientY,x:st.x,y:st.y,k:1024/Math.min(r.width,r.height)};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener("pointermove",function(e){if(!drag)return;st.x=drag.x+(e.clientX-drag.px)*drag.k;st.y=drag.y+(e.clientY-drag.py)*drag.k;place()});
 ["pointerup","pointercancel"].forEach(function(n){svg.addEventListener(n,function(){if(drag){drag=null;save()}})});
-// Leiste nach 5 s ausblenden, Tipp zeigt sie wieder
-var t;function show(){bar.classList.remove("off");clearTimeout(t);t=setTimeout(function(){bar.classList.add("off")},5000)}
+// Leiste nach 5 s ausblenden, Tipp zeigt sie wieder. Im Nachtmodus wird es dabei dunkel.
+function $(id){return document.getElementById(id)}
+var t,night=false,pill=$("pill"),panel=$("panel"),ring=$("ring"),nightBtn=$("nightBtn");
+try{night=localStorage.getItem("obituary-night")==="1"}catch(e){}
+function shade(){nightBtn.setAttribute("aria-pressed",night);nightBtn.textContent=night?"Tag":"Nacht";
+ document.body.classList.toggle("dark",night&&bar.classList.contains("off")&&panel.hidden&&ring.hidden)}
+function show(){bar.classList.remove("off");shade();clearTimeout(t);t=setTimeout(function(){bar.classList.add("off");shade()},5000)}
 document.addEventListener("pointerdown",function(e){if(!bar.contains(e.target))show()});show();
-try{if(navigator.wakeLock){var wl=function(){navigator.wakeLock.request("screen").catch(function(){})};wl();document.addEventListener("visibilitychange",function(){if(!document.hidden)wl()})}}catch(e){}
+nightBtn.addEventListener("click",function(){night=!night;try{localStorage.setItem("obituary-night",night?"1":"0")}catch(e){}
+ if(night){clearTimeout(t);bar.classList.add("off");shade()}else show()});
+// Bildschirm wach halten
+var lock=null;
+function wake(){if(!navigator.wakeLock||document.hidden||(lock&&!lock.released))return;
+ navigator.wakeLock.request("screen").then(function(l){lock=l}).catch(function(){})}
+wake();
+
+// ---- Wecktöne: werden hier berechnet, es werden keine Tondateien geladen ----
+var RATE=22050;
+// Ausklingendes wird am Anfang wieder eingemischt, damit die Schleife nahtlos ist
+function mix(b,at,len,f){var i0=Math.round(at*RATE),n=Math.round(len*RATE);for(var i=0;i<n;i++)b[(i0+i)%b.length]+=f(i/RATE)}
+function sin(f,x){return Math.sin(6.283185*f*x)}
+function att(x,a){return x<a?x/a:1}
+function bell(b,at,f,len,parts,g){parts.forEach(function(p){mix(b,at,len,function(x){return g*p[1]*att(x,.003)*Math.exp(-x*p[2])*sin(f*p[0],x)})})}
+function noise(b,at,len,dec,g){mix(b,at,len,function(x){return g*(Math.random()*2-1)*Math.exp(-x*dec)})}
+function guitar(b,at,len,f){mix(b,at,len,function(x){var v=0;[1,1.498,2].forEach(function(k){v+=2*((f*k*x)%1)-1});
+ return .5*Math.tanh(v*2.5)*att(x,.004)*Math.min(1,(len-x)/.03)*Math.exp(-x*.8)})}
+var CHURCH=[[.5,.5,.5],[1,.8,.8],[1.2,.6,1.1],[1.5,.4,1.4],[2,.7,1.6],[2.67,.4,2.6],[4,.3,4]],CHIME=[[1,1,2.2],[2.76,.35,5],[5.4,.15,9]],MUSIC=[[1,1,3],[3,.25,6],[6.2,.12,12]];
+var TONES=[
+ ["Totenglocke",6,function(b){bell(b,0,330,6,CHURCH,1);bell(b,3,330,6,CHURCH,.9)}],
+ ["Klassisch",3,function(b){for(var i=0;i<40;i++)bell(b,i*.05,i%2?2050:1780,.5,[[1,1,9],[2.7,.5,14]],.5)}],
+ ["Digital",2,function(b){for(var i=0;i<4;i++)mix(b,i*.16,.09,function(x){return .8*Math.tanh(3*sin(1980,x))*att(x,.003)*Math.min(1,(.09-x)/.004)})}],
+ ["Sirene",4,function(b){var ph=0;mix(b,0,4,function(x){ph+=(850-350*Math.cos(6.283185*x/2))/RATE;return Math.tanh(2*Math.sin(6.283185*ph))*Math.min(1,x/.01,(4-x)/.01)})}],
+ ["Death-Riff",4.8,function(b){[[0,.3,82],[.3,.15,82],[.45,.15,82],[.6,.6,98],[1.2,.3,82],[1.5,.15,82],[1.65,.15,82],[1.8,.6,116.5],[2.4,.3,82],[2.7,.15,82],[2.85,.15,82],[3,.6,110],[3.6,.6,98],[4.2,.6,87.3]].forEach(function(n){guitar(b,n[0],n[1],n[2])});
+  for(var i=0;i<8;i++){noise(b,i*.6+.3,.2,22,.6);bell(b,i*.6,95,.2,[[1,1,18],[2.3,.5,30]],.9)}}],
+ ["Doublebass",3.2,function(b){for(var i=0;i<32;i++){mix(b,i*.1,.1,function(x){return Math.tanh(3*Math.sin(6.283185*(110*x+3*(1-Math.exp(-x*45)))))*Math.exp(-x*28)});noise(b,i*.1,.012,250,.7)}
+  for(i=0;i<4;i++){noise(b,i*.8+.4,.25,16,.9);bell(b,i*.8+.4,210,.2,[[1,1,20]],.6)}for(i=0;i<8;i++)noise(b,i*.4,.06,60,.35)}],
+ ["Orgel",8,function(b){[[220,261.6,329.6],[174.6,220,349.2],[146.8,293.7,349.2],[164.8,246.9,415.3]].forEach(function(c,k){c.forEach(function(f){[1,2,3,4,8].forEach(function(h,j){
+  mix(b,k*2,2.08,function(x){return .3/(j+1)*sin(f*h,x)*att(x,.05)*Math.min(1,(2.08-x)/.08)})})})})}],
+ ["Spieluhr",6.4,function(b){[880,1046.5,1318.5,1046.5,1244.5,987.8,1046.5,880,698.5,880,1046.5,880,830.6,987.8,1318.5,987.8].forEach(function(f,i){bell(b,i*.4,f,1.6,MUSIC,.7)})}],
+ ["Sanft",8,function(b){[523.3,659.3,784,1046.5].forEach(function(f,i){bell(b,i*.9,f,3.5,CHIME,.6);mix(b,0,8,function(x){return .09*sin(f/2,x)*(1-Math.cos(6.283185*x/8))})})}]
+];
+function wav(b){var n=b.length,v=new DataView(new ArrayBuffer(44+n*2)),max=0,i;
+ function str(o,x){for(var j=0;j<x.length;j++)v.setUint8(o+j,x.charCodeAt(j))}
+ for(i=0;i<n;i++)max=Math.max(max,Math.abs(b[i]));
+ str(0,"RIFF");v.setUint32(4,36+n*2,true);str(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,n*2,true);
+ for(i=0;i<n;i++)v.setInt16(44+i*2,max?b[i]/max*31000:0,true);
+ return URL.createObjectURL(new Blob([v],{type:"audio/wav"}))}
+var urls={};
+function toneUrl(i){if(!urls[i]){var b=new Float32Array(Math.round(TONES[i][1]*RATE));TONES[i][2](b);urls[i]=wav(b)}return urls[i]}
+function silence(){return urls.s||(urls.s=wav(new Float32Array(RATE*10)))}
+
+// ---- Wecker ----
+var KEY="obituary-alarm1",MIN=60000,al={on:false,time:"06:30",tone:0,daily:false,bg:false,next:0};
+try{var ra=JSON.parse(localStorage.getItem(KEY));if(ra)for(var k in al)if(typeof ra[k]===typeof al[k])al[k]=ra[k]}catch(e){}
+if(!TONES[al.tone])al.tone=0;
+// Ein einziges Audio-Element: iOS gibt es nach dem ersten Fingertipp dauerhaft frei
+var au=new Audio(),unlocked=false,playing="",testAt=0,ringing=null,ringEnd=0,missed="";
+au.setAttribute("playsinline","");
+function saveAl(){try{localStorage.setItem(KEY,JSON.stringify(al))}catch(e){}}
+function hm(ts){var d=new Date(ts);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function nextAt(){var p=al.time.split(":"),d=new Date();d.setHours(+p[0],+p[1],0,0);if(d<=new Date()){d.setDate(d.getDate()+1);d.setHours(+p[0],+p[1],0,0)}return d.getTime()}
+function play(kind,url,loop){playing=kind;au.loop=loop;au.src=url;var p=au.play();
+ return p?p.then(function(){unlocked=true;draw()}).catch(function(e){if(e.name==="NotAllowedError"){unlocked=false;draw()}}):Promise.resolve()}
+// Ruhezustand: still sein, oder für das Bildschirm-aus-Experiment lautlos weiterspielen
+function idle(){if(al.bg&&(al.on||testAt))play("silence",silence(),true);else{playing="";au.pause()}}
+var opening=false;
+function unlock(){if(unlocked||opening||playing==="preview"||!(al.on||testAt||ringing))return;
+ if(ringing){play("ring",toneUrl(al.tone),true).then(function(){if(ringing&&unlocked)set($("ringMsg"),"Aufwachen!")});return}
+ opening=true;play("silence",silence(),true).then(function(){opening=false;if(unlocked&&playing==="silence"&&!al.bg)idle()})}
+["touchend","click"].forEach(function(n){document.addEventListener(n,function(){wake();unlock()})});
+au.addEventListener("ended",function(){if(playing==="preview"){idle();draw()}});
+
+function left(ms){var m=Math.max(1,Math.ceil(ms/MIN)),h=Math.floor(m/60);return (h?h+" Std. ":"")+(m%60||!h?m%60+" Min.":"")}
+function set(e,x){if(e.textContent!==x)e.textContent=x}
+function draw(){var now=Date.now(),at=testAt||(al.on?al.next:0),name=testAt?"Probealarm ":"Wecker ",need=at&&!unlocked;
+ pill.hidden=!at&&!missed;pill.classList.toggle("warn",!!(need||missed));
+ set(pill,missed||(need?name+hm(at)+": bitte einmal tippen, sonst kein Ton":name+hm(at)));
+ set($("when"),al.on?"Läutet in "+left(al.next-now):"Wecker ist aus");
+ set($("test"),testAt?"Probealarm in "+Math.max(0,Math.ceil((testAt-now)/1000))+" s (abbrechen)":"Probealarm in 1 Minute");
+ $("on").checked=al.on;$("daily").checked=al.daily;$("bgOn").checked=al.bg;
+ if(document.activeElement!==$("time"))$("time").value=al.time;
+ for(var i=0;i<TONES.length;i++)tb[i].setAttribute("aria-pressed",i===al.tone)}
+var tb=TONES.map(function(x,i){var b=document.createElement("button");b.type="button";b.textContent=x[0];$("tones").appendChild(b);
+ b.addEventListener("click",function(){if(playing==="preview"&&al.tone===i){idle();return}
+  al.tone=i;saveAl();play("preview",toneUrl(i),false);draw()});return b});
+
+function start(kind,at){ringing=kind;ringEnd=Date.now()+15*MIN;missed="";
+ set($("ringTime"),hm(at));$("snooze").hidden=kind==="test";ring.hidden=false;shade();
+ play("ring",toneUrl(al.tone),true).then(function(){set($("ringMsg"),unlocked?(kind==="test"?"Probealarm":"Aufwachen!"):"Ton gesperrt: bitte tippen")})}
+function done(){if(ringing==="test")testAt=0;else advance();ringing=null;ring.hidden=true;idle();show();draw()}
+function advance(){if(al.daily)al.next=nextAt();else al.on=false;saveAl()}
+function tick(){var now=Date.now();
+ if(ringing){if(now>ringEnd){var m="Wecker "+$("ringTime").textContent+" wurde nicht ausgeschaltet",real=ringing==="alarm";done();if(real)missed=m;draw()}return}
+ if(testAt&&now>=testAt)start("test",testAt);
+ else if(al.on&&now>=al.next){
+  if(now-al.next<10*MIN)start("alarm",al.next);
+  else{missed="Wecker "+hm(al.next)+" verpasst: Die Uhr war nicht offen";advance();idle()}}
+ draw()}
+$("stop").addEventListener("click",function(e){e.stopPropagation();done()});
+$("snooze").addEventListener("click",function(e){e.stopPropagation();al.next=Date.now()+9*MIN;saveAl();ringing=null;ring.hidden=true;idle();show();draw()});
+function openPanel(){missed="";panel.hidden=false;shade();draw()}
+$("alarmBtn").addEventListener("click",openPanel);
+pill.addEventListener("click",openPanel);
+$("close").addEventListener("click",function(){panel.hidden=true;if(playing==="preview")idle();show();draw()});
+function arm(on){al.on=on;if(on)al.next=nextAt();saveAl();idle();if(on)unlock();draw()}
+$("on").addEventListener("change",function(){arm(this.checked)});
+$("time").addEventListener("change",function(){if(!this.value)return;al.time=this.value.slice(0,5);arm(true)});
+$("daily").addEventListener("change",function(){al.daily=this.checked;saveAl()});
+$("bgOn").addEventListener("change",function(){al.bg=this.checked;saveAl();idle();draw()});
+$("test").addEventListener("click",function(){testAt=testAt?0:Date.now()+MIN;idle();draw()});
+document.addEventListener("visibilitychange",function(){if(document.hidden)return;wake();tick();if(al.bg&&unlocked&&playing==="silence"&&au.paused)idle()});
+// Läuft Ton im Hintergrund, kommen diese Ereignisse auch dann noch, wenn Zeitgeber gedrosselt werden
+au.addEventListener("timeupdate",function(){if(playing==="silence")tick()});
+setInterval(tick,1000);tick();
 })();
 </script>
 </body>
